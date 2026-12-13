@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polar Infoplaza - Tienda</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header class="top-header">
+        <a href="index.html" class="logo-container" id="header-logo-container">
+            <div class="logo-text">Polar <span>Infoplaza</span></div>
+        </a>
+        <div class="search-bar-container">
+            <select id="select-cat-header">
+                <option value="">Categorías</option>
+            </select>
+            <input type="text" id="input-buscar" placeholder="Buscar productos...">
+            <button type="button" class="search-btn">🔍</button>
+        </div>
+        <div class="contact-info">
+            Contáctanos: <strong id="header-tel">350-1150</strong><br>
+            Email: <a id="header-email" href="mailto:info@polarinfoplaza.com">info@polarinfoplaza.com</a>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <ul class="nav-menu">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="productos.html" class="active">Tienda Polar</a></li>
+            <li><a href="contacto.html">Contacto / Checkout</a></li>
+            <li><a href="faq.html">Preguntas Frecuentes</a></li>
+            <li><a href="credito.html">Solicitud de Crédito</a></li>
+            <li><a href="admin.html">⚙️ Admin</a></li>
+        </ul>
+        <a href="carrito.html" class="cart-icon-btn">
+            🛒 <span id="contador-carrito" class="cart-badge">0</span>
+        </a>
+    </nav>
+
+    <div class="breadcrumbs">
+        <a href="index.html">Home</a> <span>&gt;</span> <a href="productos.html">Productos</a> <span>&gt;</span> Todos
+    </div>
+
+    <div class="shop-container">
+        <aside class="sidebar">
+            <h3>Categorías</h3>
+            <ul class="category-list"></ul>
+        </aside>
+
+        <div class="main-content">
+            <div class="shop-toolbar">
+                <span id="resultado-counter">Mostrando todos los resultados</span>
+                <div class="toolbar-controls">
+                    <label style="display:flex; align-items:center; gap:5px; cursor:pointer; color:#e74c3c; font-weight:bold;">
+                        <input type="checkbox" id="filtro-solo-ofertas"> Solo Ofertas
+                    </label>
+                    <button type="button" id="btn-limpiar-filtros" class="btn-reset-admin">Limpiar Filtros</button>
+                    <button type="button" id="btn-vista-grid" class="view-btn active" title="Vista en cuadrícula">⊞</button>
+                    <button type="button" id="btn-vista-lista" class="view-btn" title="Vista en lista">☰</button>
+                    <select class="sort-select">
+                        <option>Ordenar por defecto</option>
+                        <option>Precio: menor a mayor</option>
+                        <option>Precio: mayor a menor</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="products-grid" id="grid-productos"></div>
+        </div>
+    </div>
+
+    <footer class="footer-jellini">
+        <div class="footer-bottom-bar">
+            <div class="social-icons"><a href="#">f</a><a href="#">📷</a><a href="#">in</a></div>
+            <p>Polar Infoplaza © 2026 - Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="#" class="whatsapp-float" target="_blank">💬</a>
+    <script src="js/funciones.js"></script>
+</body>
+</html>

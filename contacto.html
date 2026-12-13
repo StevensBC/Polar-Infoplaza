@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polar Infoplaza - Contacto y Checkout</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header class="top-header">
+        <a href="index.html" class="logo-container" id="header-logo-container">
+            <div class="logo-text">Polar <span>Infoplaza</span></div>
+        </a>
+        <div class="contact-info">
+            Contáctanos: <strong id="header-tel">+507 6703-2142</strong><br>
+            Email: <a id="header-email" href="mailto:info@polarinfoplaza.com">info@polarinfoplaza.com</a>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <ul class="nav-menu">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="productos.html">Tienda Polar</a></li>
+            <li><a href="contacto.html" class="active">Contacto / Checkout</a></li>
+            <li><a href="faq.html">Preguntas Frecuentes</a></li>
+            <li><a href="credito.html">Solicitud de Crédito</a></li>
+            <li><a href="admin.html">⚙️ Admin</a></li>
+        </ul>
+        <a href="carrito.html" class="cart-icon-btn">
+            🛒 <span id="contador-carrito" class="cart-badge">0</span>
+        </a>
+    </nav>
+
+    <div class="breadcrumbs">
+        <a href="index.html">Home</a> <span>&gt;</span> Finalizar Pedido y Contacto
+    </div>
+
+    <main class="checkout-grid">
+        <div class="content-card">
+            <h2 style="color:#0b3c32; margin-bottom:15px;">Datos de Entrega y Pedido</h2>
+            <form id="form-compra">
+                <div class="form-group">
+                    <label>Nombre Completo *</label>
+                    <input type="text" id="nombre" required placeholder="Ej. Juan Pérez">
+                </div>
+                <div class="form-group">
+                    <label>Teléfono / WhatsApp *</label>
+                    <input type="tel" id="telefono" required placeholder="Ej. 6703-2142">
+                </div>
+                <div class="form-group">
+                    <label>Método de Entrega *</label>
+                    <select id="tipo-entrega" onchange="actualizarCheckoutResumen()">
+                        <option value="delivery">Envío a Domicilio (+ B/. 3.50)</option>
+                        <option value="retiro">Retiro en Sucursal (Gratis)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Dirección Exacta o Sucursal de Retiro *</label>
+                    <textarea id="direccion" rows="3" required placeholder="Ej. La Chorrera, Barriada... o Retiro en Plaza Panamá Oeste"></textarea>
+                </div>
+                <button type="submit" class="btn-admin-primary" style="width:100%; padding:13px; font-size:1rem;">
+                    ✅ Confirmar Pedido y Enviar por WhatsApp
+                </button>
+            </form>
+
+            <div id="comprobante-orden" style="display:none; margin-top:20px; padding:15px; background:#ecfdf5; border:1px solid #10b981; border-radius:6px;"></div>
+        </div>
+
+        <div class="content-card">
+            <h3 style="color:#0b3c32; margin-bottom:15px;">Resumen de tu Orden</h3>
+            <div id="checkout-productos-lista" style="margin-bottom:15px;"></div>
+
+            <div style="display:flex; gap:8px; margin-bottom:15px;">
+                <input type="text" id="input-codigo-cupon" placeholder="Cupón (ej. POLAR10)" style="flex:1; padding:8px; border:1px solid #cbd5e1; border-radius:4px;">
+                <button type="button" onclick="aplicarCuponeCheckout()" class="btn-admin-secondary">Aplicar</button>
+            </div>
+
+            <div class="order-summary-totals">
+                <div class="order-item-row"><span>Subtotal:</span><span id="resumen-subtotal">B/. 0.00</span></div>
+                <div class="order-item-row" style="color:#e74c3c;"><span>Descuento:</span><span id="resumen-descuento">- B/. 0.00</span></div>
+                <div class="order-item-row"><span>Envío:</span><span id="resumen-envio">B/. 3.50</span></div>
+                <div class="order-item-row"><span>ITBMS (7%):</span><span id="resumen-itbms">B/. 0.00</span></div>
+                <div class="order-item-row" style="font-size:1.2rem; font-weight:bold; color:#0b3c32; border-top:1px solid #cbd5e1; padding-top:10px; margin-top:8px;">
+                    <span>Total a Pagar:</span><span id="resumen-total">B/. 0.00</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer-jellini">
+        <div class="footer-bottom-bar">
+            <p>Polar Infoplaza © 2026 - Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="#" class="whatsapp-float" target="_blank">💬</a>
+    <script src="js/funciones.js"></script>
+</body>
+</html>

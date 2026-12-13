@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polar Infoplaza - Carrito de Compras</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header class="top-header">
+        <a href="index.html" class="logo-container" id="header-logo-container">
+            <div class="logo-text">Polar <span>Infoplaza</span></div>
+        </a>
+        <div class="contact-info">
+            Contáctanos: <strong id="header-tel">350-1150</strong><br>
+            Email: <a id="header-email" href="mailto:info@polarinfoplaza.com">info@polarinfoplaza.com</a>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <ul class="nav-menu">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="productos.html">Tienda Polar</a></li>
+            <li><a href="contacto.html">Contacto / Checkout</a></li>
+            <li><a href="faq.html">Preguntas Frecuentes</a></li>
+            <li><a href="credito.html">Solicitud de Crédito</a></li>
+            <li><a href="admin.html">⚙️ Admin</a></li>
+        </ul>
+        <a href="carrito.html" class="cart-icon-btn">
+            🛒 <span id="contador-carrito" class="cart-badge">0</span>
+        </a>
+    </nav>
+
+    <div class="breadcrumbs">
+        <a href="index.html">Home</a> <span>&gt;</span> Carrito de Compras
+    </div>
+
+    <main class="page-wrapper">
+        <div class="content-card">
+            <h2 style="color:#0b3c32; margin-bottom:18px;">🛒 Tu Carrito de Compras</h2>
+            <div style="overflow-x:auto;">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Precio Unitario</th>
+                            <th>Cantidad</th>
+                            <th>Subtotal</th>
+                            <th>Eliminar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="carrito-tbody"></tbody>
+                </table>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px; margin-top:25px; padding-top:15px; border-top:1px solid #e2e8f0;">
+                <a href="productos.html" class="btn-reset-admin" style="text-decoration:none;">← Seguir Comprando</a>
+                <div style="text-align:right;">
+                    <p style="font-size:1.15rem; margin-bottom:10px;">Subtotal: <strong id="subtotal" style="color:#0b3c32;">B/. 0.00</strong></p>
+                    <a href="contacto.html" class="btn-admin-primary" style="text-decoration:none; display:inline-block;">Proceder al Pago →</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer-jellini">
+        <div class="footer-bottom-bar">
+            <p>Polar Infoplaza © 2026 - Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="#" class="whatsapp-float" target="_blank">💬</a>
+    <script src="js/funciones.js"></script>
+</body>
+</html>

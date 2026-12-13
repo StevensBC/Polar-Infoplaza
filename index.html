@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polar Infoplaza - Inicio</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header class="top-header">
+        <a href="index.html" class="logo-container" id="header-logo-container">
+            <div class="logo-text">Polar <span>Infoplaza</span></div>
+        </a>
+        <div class="search-bar-container">
+            <select id="select-cat-header">
+                <option value="">Categorías</option>
+            </select>
+            <input type="text" id="input-buscar-inicio" placeholder="Buscar productos...">
+            <button type="button" class="search-btn" onclick="buscarDesdeInicio()">🔍</button>
+        </div>
+        <div class="contact-info">
+            Contáctanos: <strong id="header-tel">350-1150</strong><br>
+            Email: <a id="header-email" href="mailto:info@polarinfoplaza.com">info@polarinfoplaza.com</a>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <ul class="nav-menu">
+            <li><a href="index.html" class="active">Inicio</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="productos.html">Tienda Polar</a></li>
+            <li><a href="contacto.html">Contacto / Checkout</a></li>
+            <li><a href="faq.html">Preguntas Frecuentes</a></li>
+            <li><a href="credito.html">Solicitud de Crédito</a></li>
+            <li><a href="admin.html">⚙️ Admin</a></li>
+        </ul>
+        <a href="carrito.html" class="cart-icon-btn">
+            🛒 <span id="contador-carrito" class="cart-badge">0</span>
+        </a>
+    </nav>
+
+    <section class="home-hero-layout">
+        <aside class="side-categories-card">
+            <h3>Categorías</h3>
+            <ul class="side-categories-list"></ul>
+        </aside>
+
+        <div class="hero-slider-box">
+            <button type="button" class="slider-arrow prev" onclick="cambiarSlide(-1)">&#10094;</button>
+            <div class="hero-slide-content">
+                <div class="hero-slide-text">
+                    <h2 id="slider-titulo">¿Te domina el caos?</h2>
+                    <p id="slider-texto">Organiza tu espacio con nuestros suministros de tecnología y papelería.</p>
+                    <a id="slider-btn" href="productos.html" class="btn-hero">Ver Soluciones</a>
+                </div>
+                <div class="hero-slide-image">
+                    <img id="slider-img" src="imagen/prod-32.jpg" alt="Banner Polar Infoplaza">
+                </div>
+            </div>
+            <button type="button" class="slider-arrow next" onclick="cambiarSlide(1)">&#10095;</button>
+            <div class="slider-dots" id="slider-dots-container"></div>
+        </div>
+    </section>
+
+    <section class="home-featured-section">
+        <div class="section-header-bar">
+            <h2>Productos Destacados y Ofertas</h2>
+            <a href="productos.html" class="btn-ver-todo">Ver los 75 productos →</a>
+        </div>
+        <div class="products-grid" id="grid-destacados"></div>
+    </section>
+
+    <footer class="footer-jellini">
+        <div class="footer-columns">
+            <div>
+                <h4>Polar Infoplaza</h4>
+                <p>Soluciones tecnológicas, papelería, impresión y conectividad en Panamá Oeste.</p>
+            </div>
+            <div>
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="productos.html">Catálogo Completo</a></li>
+                    <li><a href="nosotros.html">Sobre Nosotros</a></li>
+                    <li><a href="faq.html">Preguntas Frecuentes</a></li>
+                    <li><a href="credito.html">Solicitud de Crédito</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contacto</h4>
+                <p class="footer-tel-capira">📞 +507 6703-2142 (Capira)</p>
+                <p class="footer-tel-coronado">📞 +507 6068-5987 (Coronado)</p>
+                <p class="footer-email">✉️ info@polarinfoplaza.com</p>
+                <p class="footer-dir-chorrera">📍 Capira, Plaza Wanda</p>
+            </div>
+        </div>
+        <div class="footer-bottom-bar">
+            <div class="social-icons"><a href="#">f</a><a href="#">📷</a><a href="#">in</a></div>
+            <p>Polar Infoplaza © 2026 - Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="#" class="whatsapp-float" target="_blank">💬</a>
+    <script src="js/funciones.js"></script>
+</body>
+</html>

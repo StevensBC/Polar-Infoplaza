@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polar Infoplaza - Panel de Administrador</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header class="top-header">
+        <a href="index.html" class="logo-container" id="header-logo-container">
+            <div class="logo-text">Polar <span>Infoplaza</span></div>
+        </a>
+        <div class="contact-info">
+            <strong id="admin-header-status">Modo Administrador</strong><br>
+            <a href="index.html">← Volver a la Tienda</a> | <a href="#" id="btn-cerrar-sesion" style="display:none; color:#e74c3c;" onclick="cerrarSesionAdmin()">Cerrar Sesión</a>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <ul class="nav-menu">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="productos.html">Tienda Polar</a></li>
+            <li><a href="contacto.html">Contacto / Checkout</a></li>
+            <li><a href="faq.html">Preguntas Frecuentes</a></li>
+            <li><a href="credito.html">Solicitud de Crédito</a></li>
+            <li><a href="admin.html" class="active" style="background: rgba(0,0,0,0.2);">⚙️ Admin</a></li>
+        </ul>
+        <a href="carrito.html" class="cart-icon-btn">
+            🛒 <span id="contador-carrito" class="cart-badge">0</span>
+        </a>
+    </nav>
+
+    <div id="admin-login-screen" class="admin-container" style="max-width: 450px; margin-top: 50px;">
+        <div class="admin-card">
+            <h3 style="text-align: center; color: #0088a9; margin-bottom: 20px;">🔐 Acceso al Panel de Administrador</h3>
+            <form id="form-admin-login">
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label>Usuario:</label>
+                    <input type="text" id="login-usuario" required placeholder="Ej. Admin">
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>Contraseña:</label>
+                    <input type="password" id="login-password" required placeholder="Ej. Admin">
+                </div>
+                <button type="submit" class="btn-admin-primary" style="width: 100%; padding: 12px;">Ingresar al Panel</button>
+            </form>
+            <div id="login-error-msg" style="color: #ef4444; font-size: 0.85rem; text-align: center; margin-top: 12px; display: none;">
+                Usuario o contraseña incorrectos. Usa <strong>Admin</strong> y <strong>Admin</strong>.
+            </div>
+        </div>
+    </div>
+
+    <main id="admin-dashboard-content" class="admin-container" style="display: none;">
+        <div class="admin-header-bar">
+            <div>
+                <h2>⚙️ Panel de Administración - Polar Infoplaza</h2>
+                <p style="font-size:0.85rem; color:#64748b; margin-top:4px;">
+                    Los cambios se guardan en el navegador (localStorage). Usa el respaldo JSON para exportar o importar tus datos.
+                </p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="button" onclick="respaldarDatosJSON()" class="btn-admin-primary">📥 Descargar Respaldo (JSON)</button>
+                <label class="btn-admin-primary" style="cursor: pointer; display: inline-block; margin: 0;">
+                    📤 Restaurar Respaldo <input type="file" accept=".json" onchange="restaurarDatosJSON(this)" style="display: none;">
+                </label>
+                <button type="button" onclick="restaurarDatosFabrica()" class="btn-reset-admin">⚠️ Restaurar Fábrica</button>
+            </div>
+        </div>
+
+        <div class="admin-stats-grid">
+            <div class="stat-card">
+                <span>Total Productos</span>
+                <strong id="stat-total-productos">0</strong>
+            </div>
+            <div class="stat-card" style="border-left-color: #e74c3c;">
+                <span>Productos en Oferta</span>
+                <strong id="stat-en-oferta">0</strong>
+            </div>
+            <div class="stat-card" style="border-left-color: #f59e0b;">
+                <span>Stock Bajo (&lt; 5)</span>
+                <strong id="stat-stock-bajo">0</strong>
+            </div>
+            <div class="stat-card" style="border-left-color: #25d366;">
+                <span>Pedidos Pendientes</span>
+                <strong id="stat-pedidos-pendientes">0</strong>
+            </div>
+        </div>
+
+        <div class="admin-grid">
+
+            <!-- PEDIDOS -->
+            <div class="admin-card" style="grid-column: 1 / -1; border-left: 5px solid #25d366;">
+                <h3>📦 Historial de Pedidos de Clientes</h3>
+                <div style="overflow-x: auto;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>N° Orden</th>
+                                <th>Cliente / Teléfono</th>
+                                <th>Detalle de Productos</th>
+                                <th>Total (B/.)</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-tabla-pedidos"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- CARRUSEL -->
+            <div class="admin-card" style="grid-column: 1 / -1; border-left: 5px solid #0088a9;">
+                <h3 id="form-titulo-slide">🖼️ Gestionar Carrusel de Imágenes (Página de Inicio)</h3>
+                <form id="form-admin-slider" class="admin-product-form" style="margin-bottom: 20px;">
+                    <input type="hidden" id="edit-slide-index" value="">
+                    <div class="form-group">
+                        <label>Título Principal *</label>
+                        <input type="text" id="slide-titulo" required placeholder="Ej. ¡Nuevos Equipos en Oferta!">
+                    </div>
+                    <div class="form-group">
+                        <label>Descripción / Subtítulo *</label>
+                        <input type="text" id="slide-texto" required placeholder="Ej. Aprovecha descuentos en toda la tienda.">
+                    </div>
+                    <div class="form-group">
+                        <label>Texto del Botón *</label>
+                        <input type="text" id="slide-btn-text" value="Ver Productos" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Enlace del Botón *</label>
+                        <select id="slide-btn-link">
+                            <option value="productos.html">Ir a Tienda Completa</option>
+                            <option value="productos.html?categoria=Accesorios%20Tecnol%C3%B3gicos">Accesorios Tecnológicos</option>
+                            <option value="productos.html?categoria=Papeler%C3%ADa%20y%20Suministros">Papelería y Suministros</option>
+                            <option value="productos.html?categoria=Equipos%20de%20Computaci%C3%B3n">Equipos de Computación</option>
+                            <option value="productos.html?categoria=Servicios%20de%20Impresi%C3%B3n">Servicios de Impresión</option>
+                            <option value="productos.html?categoria=Conectividad%20y%20Redes">Conectividad y Redes</option>
+                            <option value="credito.html">Solicitud de Crédito</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Subir Imagen del Banner:</label>
+                        <input type="file" id="slide-imagen-file" accept="image/*" onchange="previsualizarImagen(this, 'slide-preview')">
+                    </div>
+                    <div class="form-group">
+                        <label>O Ruta en Carpeta imagen/ o URL:</label>
+                        <input type="text" id="slide-imagen-url" placeholder="imagen/prod-32.jpg">
+                    </div>
+                    <div class="form-group" style="display:flex; align-items:center; justify-content:center;">
+                        <img id="slide-preview" src="" alt="Vista previa slide" style="display:none; max-height: 70px; border: 1px solid #ddd; padding: 3px; border-radius: 4px;">
+                    </div>
+                    <div style="grid-column: 1 / -1; display: flex; gap: 10px;">
+                        <button type="submit" id="btn-guardar-slide" class="btn-admin-primary" style="flex: 1; padding: 11px;">+ Agregar Diapositiva al Carrusel</button>
+                        <button type="button" id="btn-cancelar-slide" onclick="cancelarEdicionSlide()" class="btn-reset-admin" style="display:none; padding: 11px;">Cancelar Edición</button>
+                    </div>
+                </form>
+
+                <div style="overflow-x: auto;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Imagen</th>
+                                <th>Título</th>
+                                <th>Descripción</th>
+                                <th>Botón</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-tabla-slider"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- LOGO Y FONDO -->
+            <div class="admin-card">
+                <h3>1. Logotipo junto a "Polar Infoplaza"</h3>
+                <div class="form-group">
+                    <label>Subir archivo de logo:</label>
+                    <input type="file" id="admin-logo-file" accept="image/*" onchange="previsualizarImagen(this, 'logo-preview')">
+                </div>
+                <div class="form-group">
+                    <label>O ruta en carpeta imagen/ o URL:</label>
+                    <input type="text" id="admin-logo-url" placeholder="imagen/logo.png">
+                </div>
+                <img id="logo-preview" src="" alt="Vista previa logo" style="display:none; max-height: 60px; margin-bottom:10px;">
+                <div style="display: flex; gap: 10px;">
+                    <button type="button" onclick="guardarLogoAdmin()" class="btn-admin-primary">Guardar Logo</button>
+                    <button type="button" onclick="eliminarLogoAdmin()" class="btn-admin-danger">Quitar Imagen</button>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <h3>2. Imagen de Fondo de la Página</h3>
+                <div class="form-group">
+                    <label>Subir imagen de fondo:</label>
+                    <input type="file" id="admin-bg-file" accept="image/*" onchange="previsualizarImagen(this, 'bg-preview')">
+                </div>
+                <div class="form-group">
+                    <label>O ruta en carpeta imagen/ o URL:</label>
+                    <input type="text" id="admin-bg-url" placeholder="imagen/fondo.jpg">
+                </div>
+                <img id="bg-preview" src="" alt="Vista previa fondo" style="display:none; max-height: 60px; margin-bottom:10px;">
+                <div style="display: flex; gap: 10px;">
+                    <button type="button" onclick="guardarFondoAdmin()" class="btn-admin-primary">Guardar Fondo</button>
+                    <button type="button" onclick="eliminarFondoAdmin()" class="btn-admin-danger">Quitar Fondo</button>
+                </div>
+            </div>
+
+            <!-- CONTACTO Y WHATSAPP -->
+            <div class="admin-card" style="grid-column: 1 / -1;">
+                <h3>2B. Configuración Global de Contacto y WhatsApp</h3>
+                <form id="form-admin-contacto" class="admin-product-form">
+                    <div class="form-group">
+                        <label>Teléfono Chorrera</label>
+                        <input type="text" id="conf-tel-chorrera" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono Panamá</label>
+                        <input type="text" id="conf-tel-panama" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" id="conf-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>WhatsApp (con código país, ej. 50760000000)</label>
+                        <input type="text" id="conf-whatsapp" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Dirección Chorrera</label>
+                        <input type="text" id="conf-dir-chorrera" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Dirección Panamá</label>
+                        <input type="text" id="conf-dir-panama" required>
+                    </div>
+                    <div style="grid-column: 1 / -1;">
+                        <button type="submit" class="btn-admin-primary">💾 Guardar Datos de Contacto</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- NOSOTROS Y FAQ -->
+            <div class="admin-card">
+                <h3>2C. Editar Página "Nosotros"</h3>
+                <form id="form-admin-nosotros">
+                    <div class="form-group"><label>Título</label><input type="text" id="nos-titulo" required></div>
+                    <div class="form-group"><label>Introducción</label><textarea id="nos-intro" rows="2" required></textarea></div>
+                    <div class="form-group"><label>Misión</label><textarea id="nos-mision" rows="2" required></textarea></div>
+                    <div class="form-group"><label>Visión</label><textarea id="nos-vision" rows="2" required></textarea></div>
+                    <div class="form-group"><label>Sedes y Horarios</label><textarea id="nos-sedes" rows="2" required></textarea></div>
+                    <button type="submit" class="btn-admin-primary">Guardar "Nosotros"</button>
+                </form>
+            </div>
+
+            <div class="admin-card">
+                <h3>2D. Gestionar Preguntas Frecuentes (FAQ)</h3>
+                <form id="form-admin-faq" style="margin-bottom: 15px;">
+                    <div class="form-group"><label>Pregunta</label><input type="text" id="faq-pregunta" required placeholder="¿Cuál es el horario?"></div>
+                    <div class="form-group"><label>Respuesta</label><textarea id="faq-respuesta" rows="2" required placeholder="Escribe la respuesta..."></textarea></div>
+                    <button type="submit" class="btn-admin-primary">+ Agregar Pregunta</button>
+                </form>
+                <ul id="admin-lista-faq" class="admin-list"></ul>
+            </div>
+
+            <!-- CUPONES -->
+            <div class="admin-card" style="grid-column: 1 / -1;">
+                <h3>3. Gestionar Cupones de Descuento</h3>
+                <form id="form-admin-cupon" style="display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap;">
+                    <input type="text" id="cupon-codigo" placeholder="Código (ej. POLAR10)" required style="flex: 1; min-width: 150px; padding: 9px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                    <input type="number" id="cupon-descuento" placeholder="Descuento en % (ej. 10)" min="1" max="100" required style="flex: 1; min-width: 150px; padding: 9px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                    <button type="submit" class="btn-admin-primary">+ Agregar Cupón</button>
+                </form>
+                <table class="admin-table">
+                    <thead><tr><th>Código</th><th>Descuento (%)</th><th>Acción</th></tr></thead>
+                    <tbody id="admin-tabla-cupones"></tbody>
+                </table>
+            </div>
+
+            <!-- CATEGORÍAS -->
+            <div class="admin-card">
+                <h3>4. Administrar Categorías</h3>
+                <form id="form-admin-categoria" style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <input type="text" id="nueva-categoria-nombre" placeholder="Nueva categoría..." required style="flex:1; padding: 8px; border: 1px solid #cbd5e1; border-radius: 4px;">
+                    <button type="submit" class="btn-admin-primary">Agregar</button>
+                </form>
+                <ul id="admin-lista-categorias" class="admin-list"></ul>
+            </div>
+
+            <!-- AGREGAR / EDITAR PRODUCTO -->
+            <div class="admin-card" style="grid-column: 1 / -1;">
+                <h3 id="form-titulo-producto">5. Agregar Nuevo Producto al Catálogo</h3>
+                <form id="form-admin-producto" class="admin-product-form">
+                    <input type="hidden" id="edit-prod-id" value="">
+                    <div class="form-group">
+                        <label>Nombre del Producto *</label>
+                        <input type="text" id="prod-nombre" required placeholder="Ej. Impresora">
+                    </div>
+                    <div class="form-group">
+                        <label>Categoría *</label>
+                        <select id="prod-categoria" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Precio en Balboas (B/.) *</label>
+                        <input type="number" id="prod-precio" step="0.01" min="0.10" required placeholder="Ej. 45.50">
+                    </div>
+                    <div class="form-group">
+                        <label>Stock / Cantidad Disponible *</label>
+                        <input type="number" id="prod-stock" min="0" value="10" required placeholder="Ej. 15">
+                    </div>
+                    <div class="form-group">
+                        <label>¿Está en Oferta / Destacado en Inicio?</label>
+                        <select id="prod-oferta">
+                            <option value="no">No</option>
+                            <option value="si">Sí (Mostrar en Inicio y con etiqueta ¡Oferta!)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Subir Imagen:</label>
+                        <input type="file" id="prod-imagen-file" accept="image/*" onchange="previsualizarImagen(this, 'prod-preview')">
+                    </div>
+                    <div class="form-group">
+                        <label>O Ruta en Carpeta imagen/ o URL:</label>
+                        <input type="text" id="prod-imagen-url" placeholder="imagen/prod-1.jpg">
+                    </div>
+                    <div class="form-group" style="display:flex; align-items:center; justify-content:center;">
+                        <img id="prod-preview" src="" alt="Vista previa" style="display:none; max-height: 70px; border: 1px solid #ddd; padding: 3px; border-radius: 4px;">
+                    </div>
+                    <div style="grid-column: 1 / -1; display: flex; gap: 10px;">
+                        <button type="submit" id="btn-guardar-prod" class="btn-admin-primary" style="flex: 1; padding: 12px;">+ Guardar Producto en la Tienda</button>
+                        <button type="button" id="btn-cancelar-edicion" onclick="cancelarEdicionProducto()" class="btn-reset-admin" style="display:none; padding: 12px;">Cancelar Edición</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- INVENTARIO -->
+            <div class="admin-card" style="grid-column: 1 / -1;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                    <h3 style="margin:0; border:none; padding:0;">6. Inventario Actual (<span id="admin-total-prods">0</span> productos)</h3>
+                    <input type="text" id="admin-buscar-prod" placeholder="Buscar producto en inventario..." style="max-width:260px; padding:7px 10px; border:1px solid #cbd5e1; border-radius:4px;">
+                </div>
+                <div style="overflow-x: auto;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Imagen</th>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Oferta</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-tabla-productos"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer-jellini">
+        <div class="footer-bottom-bar">
+            <p>Polar Infoplaza © 2026 - Panel de Administración</p>
+        </div>
+    </footer>
+
+    <script src="js/funciones.js"></script>
+</body>
+</html>
